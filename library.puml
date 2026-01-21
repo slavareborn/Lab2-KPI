@@ -1,18 +1,23 @@
-@startuml
+@startuml Library
+
+left to right direction
+
 actor "User" as U
-actor "Librarian" as L extends U
+actor "Librarian" as L
 actor "Payment System" as PS
 
-usecase "Register" as UC1
-usecase "Login" as UC2
-usecase "Search Book" as UC3
-usecase "View Book Details" as UC4
-usecase "Reserve Book" as UC5
-usecase "Borrow Book" as UC6
-usecase "Return Book" as UC7
-usecase "Pay Fine" as UC8
-usecase "Calculate Fine" as UC9
-usecase "Manage Books" as UC10
+L --|> U
+
+(Register) as UC1
+(Login) as UC2
+(Search Book) as UC3
+(View Book Details) as UC4
+(Reserve Book) as UC5
+(Borrow Book) as UC6
+(Return Book) as UC7
+(Pay Fine) as UC8
+(Calculate Fine) as UC9
+(Manage Books) as UC10
 
 U --> UC1
 U --> UC2
@@ -22,8 +27,10 @@ U --> UC5
 U --> UC6
 U --> UC7
 U --> UC8
-UC8 .> UC9 : <<include>>
+
+UC8 --> UC9 : <<include>>
 UC8 --> PS : <<extend>>
 
 L --> UC10
+
 @enduml
